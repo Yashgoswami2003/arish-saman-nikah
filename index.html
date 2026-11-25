@@ -4,234 +4,155 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Arish &amp; Saman — Nikah Invitation | 29 Dec 2026</title>
-  <meta name="description" content="Bismillah-ir-Rahman-ir-Rahim. You are cordially invited to the Nikah & Wedding Celebrations of Arish Khan & Saman Khan on 29th December 2026 at Mukundra Resort, Jhalawar. Tap to view full itinerary & location." />
+  <meta name="description" content="Join us to witness the sacred union & heartfelt Qubool Hai of Arish Khan & Saman Khan on 29th December 2026 at Mukundra Resort, Jhalawar." />
 
-  <!-- WhatsApp Rich Link Preview (Logo + Wedding Description, Date & Venue) -->
+  <!-- WhatsApp Rich Preview -->
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Arish &amp; Saman Wedding Invitation" />
-  <meta property="og:title" content="Arish &amp; Saman • Nikah Invitation | 29 Dec 2026" />
-  <meta property="og:description" content="In the name of Allah, the Most Beneficent, the Most Merciful. Sacred Union & Qubool Hai of Arish Khan & Saman Khan on 29 Dec 2026 at Mukundra Resort, Jhalawar. Events: Mehendi, Haldi, Baraat, Nikaah & Reception. ✨ Tap to open." />
-  <meta property="og:image" content="/og-card.png" />
+  <meta property="og:url" content="https://arish-saman-nikah.vercel.app/" />
+  <meta property="og:title" content="Arish &amp; Saman • Nikah Invitation (29 Dec 2026)" />
+  <meta property="og:description" content="Sacred Union & Qubool Hai of Arish Khan & Saman Khan on 29 Dec 2026 at Mukundra Resort, Jhalawar. Events: Mehendi, Haldi, Baraat, Nikaah & Reception." />
+  <meta property="og:image" content="https://arish-saman-nikah.vercel.app/og-card.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
+  <!-- Twitter / Large Card Preview -->
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Arish &amp; Saman • Nikah Invitation | 29 Dec 2026" />
-  <meta name="twitter:description" content="Sacred Union of Arish Khan & Saman Khan • 29 Dec 2026 • Mukundra Resort, Jhalawar. Tap to view invite." />
-  <meta name="twitter:image" content="/og-card.png" />
+  <meta name="twitter:title" content="Arish &amp; Saman • Nikah Invitation (29 Dec 2026)" />
+  <meta name="twitter:description" content="Sacred Union & Qubool Hai of Arish Khan & Saman Khan on 29 Dec 2026 at Mukundra Resort, Jhalawar. Events: Mehendi, Haldi, Baraat, Nikaah & Reception." />
+  <meta name="twitter:image" content="https://arish-saman-nikah.vercel.app/og-card.png" />
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="theme-blush">
+<body>
 
-  <!-- Sound Toggle -->
-  <button class="sound-btn" id="soundToggleBtn" type="button" title="Toggle Sound">
-    <span id="soundIcon">🔊</span>
-    <span id="soundText">Sound</span>
+  <!-- Optional MP3 Music Hook (Place song.mp3 in D:\Shadi M when ready) -->
+  <audio id="bgMusic" src="song.mp3" loop preload="auto"></audio>
+
+  <button class="music-btn" id="musicToggleBtn" type="button" title="Play / Pause Music">
+    <span>♪</span>
+    <span id="musicLabel">Music</span>
   </button>
 
-  <!-- Floating Theme Switcher (3 Themes: Blush, Emerald, Ivory) -->
-  <div class="theme-bar" id="themeBar">
-    <span class="theme-label">Theme:</span>
-    <button class="theme-btn active" data-theme="theme-blush" title="Royal Blush & Gold">Blush</button>
-    <button class="theme-btn" data-theme="theme-emerald" title="Nizam Emerald & Gold">Emerald</button>
-    <button class="theme-btn" data-theme="theme-ivory" title="Ivory & Rose Nikah">Ivory</button>
-  </div>
+  <!-- 00:00 — FULL-BLEED OLIVE BOTANICAL GATE -->
+  <div class="botanical-gate" id="botanicalGate">
+    <div class="gate-half gate-left"></div>
+    <div class="gate-half gate-right"></div>
 
-  <!-- 3D ENVELOPE / MONOGRAM OPENING SCREEN -->
-  <div class="envelope-overlay" id="envelopeOverlay">
-    <div class="envelope-wrapper" id="openEnvelopeBtn">
-      <div class="envelope-flap"></div>
-      <div class="envelope-pocket"></div>
-      <div class="envelope-card-preview">
-        <p class="arabic-mini">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
-        <h2 class="monogram">A &amp; S</h2>
-        <p class="tap-hint">Tap Wax Seal to Open Invitation</p>
-      </div>
-      <div class="wax-seal">
-        <span>A&amp;S</span>
-      </div>
+    <div class="center-seal-card" id="openGateBtn" role="button" tabindex="0" aria-label="Open Invitation">
+      <p class="seal-bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+      <p class="seal-names">Arish &amp; Saman</p>
+      <span class="seal-tap">Tap to Open</span>
     </div>
   </div>
 
-  <!-- Floating Petals / Sparkles Container -->
-  <div class="particles" id="particles"></div>
+  <!-- 00:01-00:05 — MAIN INVITATION PAGE -->
+  <main class="page-shell">
 
-  <!-- MAIN INVITATION CONTENT -->
-  <main class="invite-container" id="mainInvite">
+    <!-- 00:01-00:02 — PARTING CREAM PLEATED CURTAINS -->
+    <div class="pleat-curtains" id="pleatCurtains" aria-hidden="true">
+      <div class="pleat-panel left-pleat"></div>
+      <div class="pleat-panel right-pleat"></div>
+    </div>
 
-    <!-- HERO SECTION WITH MUGHAL ARCH -->
-    <section class="hero-section reveal-on-scroll">
-      <div class="mughal-arch-card">
-        <div class="arch-inner-border">
-          <!-- Lantern Ornaments -->
-          <div class="lanterns">
-            <span class="lantern">🏮</span>
-            <span class="lantern">✨</span>
-            <span class="lantern">🏮</span>
-          </div>
-
-          <p class="bismillah">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
-          <p class="bismillah-sub">In the name of Allah, the Most Beneficent, the Most Merciful</p>
-
-          <p class="invite-intro">
-            JOIN US TO WITNESS THE SACRED UNION<br />&amp; HEARTFELT QUBOOL HAI OF
-          </p>
-
-          <div class="couple-block">
-            <h1 class="couple-name shimmer-glow">Arish Khan</h1>
-            <p class="parent-names">( S/o Mohd. Akil Khan &amp; Rubina Khan )</p>
-
-            <div class="ampersand-divider">
-              <span></span>
-              <em>&amp;</em>
-              <span></span>
-            </div>
-
-            <h1 class="couple-name shimmer-glow">Saman Khan</h1>
-            <p class="parent-names">( D/o Mohd. Shahid Khan &amp; Tarannum Khan )</p>
-          </div>
-
-          <div class="scroll-indicator">
-            <span>Scroll Down</span>
-            <div class="scroll-line"></div>
-          </div>
+    <!-- 00:02-00:04 — COURTYARD HERO + COUPLE DETAILS -->
+    <section class="courtyard-hero">
+      <div class="courtyard-bg" aria-hidden="true">
+        <div class="sky-glow"></div>
+        <div class="foliage-cluster left-trees">🌿🌸🌿</div>
+        <div class="foliage-cluster right-trees">🌿🌸🌿</div>
+        <div class="courtyard-fountain">
+          <div class="fountain-mist"></div>
+          <div class="fountain-tier-top"></div>
+          <div class="fountain-tier-base"></div>
         </div>
+        <div class="garden-path"></div>
+      </div>
+
+      <div class="hero-content">
+        <p class="bismillah-top">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم</p>
+        <p class="top-tagline">Join us to witness the sacred union &amp; heartfelt Qubool Hai</p>
+
+        <h1 class="name-script">Arish Khan</h1>
+        <p class="parent-sub">( S/o Mohd. Akil Khan &amp; Rubina Khan )</p>
+
+        <div class="and-mark">&amp;</div>
+
+        <h1 class="name-script">Saman Khan</h1>
+        <p class="parent-sub">( D/o Mohd. Shahid Khan &amp; Tarannum Khan )</p>
       </div>
     </section>
 
-    <!-- INTERACTIVE TAP TO REVEAL DATE & COUNTDOWN -->
-    <section class="date-section reveal-on-scroll">
-      <div class="section-heading">
-        <span class="ornament">❖</span>
-        <h2>Save The Date</h2>
-        <span class="ornament">❖</span>
+    <!-- 00:05 — SCRATCH TO REVEAL HEART + SAVE THE DATE -->
+    <section class="scratch-screen">
+      <h2 class="scratch-heading">Scratch to Reveal</h2>
+
+      <div class="heart-stage">
+        <div class="heart-under-date">
+          <span class="under-tag">29 DECEMBER 2026</span>
+          <strong class="under-title">Nikaah &amp; Celebrations</strong>
+          <small class="under-venue">Mukundra Resort, Jhalawar</small>
+        </div>
+        <canvas id="heartScratchCanvas" width="300" height="270"></canvas>
       </div>
 
-      <!-- Tap to Reveal Card -->
-      <div class="reveal-card" id="dateRevealCard">
-        <div class="reveal-cover" id="dateCover">
-          <p class="cover-script">Tap to reveal the Date!</p>
-          <span class="sparkle-icon">✨ Tap Here ✨</span>
-        </div>
-        <div class="revealed-content">
-          <p class="day-label">TUESDAY</p>
-          <h3 class="big-date shimmer-glow">29 . DEC . 2026</h3>
-          <p class="venue-short">Mukundra Resort, Jhalawar</p>
-        </div>
-      </div>
-
-      <!-- Live Countdown -->
-      <div class="countdown-box">
-        <p class="countdown-title">Countdown until the big day</p>
-        <div class="timer-grid" id="countdownTimer">
-          <div class="time-unit">
-            <span id="days">00</span>
-            <small>DAYS</small>
-          </div>
-          <div class="time-sep">|</div>
-          <div class="time-unit">
-            <span id="hours">00</span>
-            <small>HOURS</small>
-          </div>
-          <div class="time-sep">|</div>
-          <div class="time-unit">
-            <span id="minutes">00</span>
-            <small>MINS</small>
-          </div>
-          <div class="time-sep">|</div>
-          <div class="time-unit">
-            <span id="seconds">00</span>
-            <small>SECS</small>
-          </div>
-        </div>
+      <div class="save-date-row">
+        <button type="button" class="save-date-pill" id="saveDatePill">SAVE THE DATE</button>
       </div>
     </section>
 
-    <!-- WEDDING FUNCTIONS ITINERARY -->
-    <section class="events-section reveal-on-scroll">
-      <div class="section-heading">
-        <span class="ornament">❖</span>
-        <h2>Wedding Celebrations</h2>
-        <span class="ornament">❖</span>
+    <!-- FUNCTIONS, VENUE & FAMILY CLOSING -->
+    <section class="details-section">
+      <h2 class="details-heading">Wedding Functions</h2>
+
+      <div class="function-card">
+        <span class="fn-time">28 DEC 2026 • 2:00 PM</span>
+        <h3>Mehendi</h3>
+        <p>Mukundra resort</p>
       </div>
 
-      <div class="events-list">
-        <!-- Event 1: Mehendi -->
-        <div class="event-card reveal-on-scroll">
-          <div class="event-badge">28 DEC 2026</div>
-          <h3>Mehendi</h3>
-          <p class="event-time">🕒 2:00 PM Onwards</p>
-          <p class="event-venue">📍 Mukundra Resort, Jhalawar</p>
-        </div>
-
-        <!-- Event 2: Haldi -->
-        <div class="event-card reveal-on-scroll">
-          <div class="event-badge">28 DEC 2026</div>
-          <h3>Haldi</h3>
-          <p class="event-time">🕒 7:00 PM Onwards</p>
-          <p class="event-venue">📍 Mukundra Resort, Jhalawar</p>
-        </div>
-
-        <!-- Event 3: Baraat -->
-        <div class="event-card reveal-on-scroll">
-          <div class="event-badge">29 DEC 2026</div>
-          <h3>Baraat</h3>
-          <p class="event-time">🕒 7:30 PM</p>
-          <p class="event-venue">📍 Mukundra Resort, Jhalawar</p>
-        </div>
-
-        <!-- Event 4: Nikaah -->
-        <div class="event-card highlight-event reveal-on-scroll">
-          <div class="event-badge">29 DEC 2026</div>
-          <h3>Nikaah Ceremony</h3>
-          <p class="event-time">🌙 After Namaz-e-Isha</p>
-          <p class="event-venue">📍 Mukundra Resort, Jhalawar</p>
-        </div>
-
-        <!-- Event 5: Reception -->
-        <div class="event-card reveal-on-scroll">
-          <div class="event-badge">30 DEC 2026</div>
-          <h3>Reception</h3>
-          <p class="event-time">🕒 7:00 PM Onwards</p>
-          <p class="event-venue">📍 Mishtten Club &amp; Resort</p>
-        </div>
+      <div class="function-card">
+        <span class="fn-time">28 DEC 2026 • 7:00 PM</span>
+        <h3>Haldi</h3>
+        <p>Mukundra resort Jhalawar</p>
       </div>
-    </section>
 
-    <!-- VENUE & GOOGLE MAPS SECTION -->
-    <section class="venue-section reveal-on-scroll">
+      <div class="function-card">
+        <span class="fn-time">29 DEC 2026 • 7:30 PM</span>
+        <h3>Baraat</h3>
+        <p>Mukundra resort Jhalawar</p>
+      </div>
+
+      <div class="function-card nikaah-card">
+        <span class="fn-time">29 DEC 2026 • After namaz-e-isha</span>
+        <h3>Nikaah</h3>
+        <p>Mukundra resort Jhalawar</p>
+      </div>
+
+      <div class="function-card">
+        <span class="fn-time">30 DEC 2026 • 7:00 PM Onwards</span>
+        <h3>Reception</h3>
+        <p>Mishtten Club &amp; Resort</p>
+      </div>
+
       <div class="venue-card">
-        <span class="ornament">✦</span>
-        <h2>Wedding Venue</h2>
-        <h3>Mukundra Resort, Jhalawar</h3>
-        <p class="full-address">Mukundra Resort, Jhalawar, Rajasthan, India</p>
-
+        <h2 class="details-heading">Wedding Venue</h2>
+        <p class="venue-name">Mukundra resort Jhalawar</p>
+        <p class="venue-sub">Mukundra Resort, Jhalawar, Rajasthan, India</p>
         <a href="https://share.google/pst8SvbQmeFFlbqEI" target="_blank" rel="noopener noreferrer" class="map-btn">
-          📍 Open in Google Maps
+          Open in Google Maps
         </a>
       </div>
-    </section>
 
-    <!-- FAMILY CLOSING MESSAGE -->
-    <footer class="closing-footer reveal-on-scroll">
-      <div class="footer-arch">
-        <p class="dua-text">
-          “And We created you in pairs” — <span>Surah An-Naba (78:8)</span>
-        </p>
-        <p class="closing-message">
-          With love, duas &amp; heartfelt blessings,<br />
-          <strong>The Families of Arish &amp; Saman</strong>
-        </p>
-        <div class="footer-monogram">A &amp; S • 29.12.2026</div>
-      </div>
-    </footer>
+      <footer class="closing-card">
+        <p>With love, duas &amp; heartfelt blessings, the families of Arish &amp; Saman.</p>
+      </footer>
+    </section>
 
   </main>
 

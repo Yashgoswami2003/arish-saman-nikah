@@ -1,217 +1,191 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Shaadi / Festive Melodic Tune (Web Audio API - Flute/Shehnai-style Warm Melody)
-  let isSoundEnabled = true;
-  let audioCtx = null;
-  const soundToggleBtn = document.getElementById("soundToggleBtn");
-  const soundIcon = document.getElementById("soundIcon");
-  const soundText = document.getElementById("soundText");
+  // 00:00 -> 00:02: Olive Gate Opens & Cream Pleated Curtains Part
+  const botanicalGate = document.getElementById("botanicalGate");
+  const openGateBtn = document.getElementById("openGateBtn");
+  const pleatCurtains = document.getElementById("pleatCurtains");
+  const bgMusic = document.getElementById("bgMusic");
+  const musicToggleBtn = document.getElementById("musicToggleBtn");
+  const musicLabel = document.getElementById("musicLabel");
 
-  function playNote(freq, startTime, duration, volume = 0.08) {
-    const osc = audioCtx.createOscillator();
-    const overtone = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    const overtoneGain = audioCtx.createGain();
+  let isPlaying = false;
 
-    // Warm wind/shehnai-like timbre
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(freq, startTime);
-
-    overtone.type = "sine";
-    overtone.frequency.setValueAtTime(freq * 2, startTime);
-
-    gain.gain.setValueAtTime(0.0001, startTime);
-    gain.gain.exponentialRampToValueAtTime(volume, startTime + 0.06);
-    gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-    overtoneGain.gain.setValueAtTime(0.0001, startTime);
-    overtoneGain.gain.exponentialRampToValueAtTime(volume * 0.25, startTime + 0.06);
-    overtoneGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.8);
-
-    osc.connect(gain);
-    overtone.connect(overtoneGain);
-    gain.connect(audioCtx.destination);
-    overtoneGain.connect(audioCtx.destination);
-
-    osc.start(startTime);
-    overtone.start(startTime);
-    osc.stop(startTime + duration + 0.05);
-    overtone.stop(startTime + duration + 0.05);
+  function toggleMusic(forcePlay = null) {
+    if (!bgMusic) return;
+    const shouldPlay = forcePlay !== null ? forcePlay : !isPlaying;
+    if (shouldPlay) {
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicLabel.textContent = "Pause";
+      }).catch(() => {
+        isPlaying = false;
+        musicLabel.textContent = "Music";
+      });
+    } else {
+      bgMusic.pause();
+      isPlaying = false;
+      musicLabel.textContent = "Music";
+    }
   }
 
-  function playShaadiMelody(type = "open") {
-    if (!isSoundEnabled) return;
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (!AudioContextClass) return;
+  musicToggleBtn.addEventListener("click", () => toggleMusic());
 
-    if (!audioCtx) {
-      audioCtx = new AudioContextClass();
-    }
-    if (audioCtx.state === "suspended") {
-      audioCtx.resume();
-    }
+  function startOpeningSequence() {
+    botanicalGate.classList.add("opening");
+    toggleMusic(true);
 
-    const now = audioCtx.currentTime;
+    setTimeout(() => {
+      pleatCurtains.classList.add("open");
+    }, 160);
 
-    // Festive / Royal wedding melodic phrases (frequencies in Hz)
-    const openPhrase = [
-      { f: 440.0, t: 0.0, d: 0.45 },   // A4
-      { f: 523.25, t: 0.25, d: 0.45 }, // C5
-      { f: 659.25, t: 0.50, d: 0.55 }, // E5
-      { f: 587.33, t: 0.82, d: 0.45 }, // D5
-      { f: 659.25, t: 1.12, d: 0.50 }, // E5
-      { f: 783.99, t: 1.42, d: 0.85 }  // G5 (celebratory resolve)
-    ];
+    setTimeout(() => {
+      botanicalGate.classList.add("gone");
+    }, 950);
 
-    const revealPhrase = [
-      { f: 523.25, t: 0.0, d: 0.4 },   // C5
-      { f: 659.25, t: 0.22, d: 0.4 },  // E5
-      { f: 783.99, t: 0.44, d: 0.45 }, // G5
-      { f: 880.0, t: 0.70, d: 0.5 },   // A5
-      { f: 783.99, t: 1.00, d: 0.45 }, // G5
-      { f: 1046.5, t: 1.28, d: 0.9 }  // C6 (royal sparkle)
-    ];
-
-    const themePhrase = [
-      { f: 587.33, t: 0.0, d: 0.35 },
-      { f: 783.99, t: 0.20, d: 0.55 }
-    ];
-
-    const sequence =
-      type === "reveal" ? revealPhrase : type === "theme" ? themePhrase : openPhrase;
-
-    sequence.forEach((n) => {
-      playNote(n.f, now + n.t, n.d, type === "theme" ? 0.05 : 0.085);
-    });
+    setTimeout(() => {
+      pleatCurtains.classList.add("done");
+    }, 1500);
   }
 
-  soundToggleBtn.addEventListener("click", () => {
-    isSoundEnabled = !isSoundEnabled;
-    soundToggleBtn.classList.toggle("muted", !isSoundEnabled);
-    soundIcon.textContent = isSoundEnabled ? "🔊" : "🔇";
-    soundText.textContent = isSoundEnabled ? "Sound" : "Muted";
-    if (isSoundEnabled) playShaadiMelody("theme");
+  openGateBtn.addEventListener("click", startOpeningSequence);
+  openGateBtn.addEventListener("keydown", (e) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      startOpeningSequence();
+    }
   });
 
-  // Golden Sparkle Burst Function
-  function spawnGoldenSparkles(container) {
-    const symbols = ["✦", "✧", "✨", "❖"];
-    for (let i = 0; i < 28; i++) {
-      const sparkle = document.createElement("span");
-      sparkle.textContent = symbols[i % symbols.length];
-      sparkle.style.position = "absolute";
-      sparkle.style.left = "50%";
-      sparkle.style.top = "50%";
-      sparkle.style.color = "#f5dc9f";
-      sparkle.style.fontSize = 12 + Math.random() * 13 + "px";
-      sparkle.style.pointerEvents = "none";
-      sparkle.style.zIndex = "6";
+  // Golden Sparkle Burst on Date Reveal
+  function burstSparkles(container) {
+    const glyphs = ["✦", "✧", "☪", "✨"];
+    for (let i = 0; i < 24; i++) {
+      const sp = document.createElement("span");
+      sp.textContent = glyphs[i % glyphs.length];
+      sp.style.position = "absolute";
+      sp.style.left = "50%";
+      sp.style.top = "50%";
+      sp.style.color = "#b38436";
+      sp.style.fontSize = 13 + Math.random() * 10 + "px";
+      sp.style.pointerEvents = "none";
+      sp.style.zIndex = "5";
 
-      const angle = (Math.PI * 2 * i) / 28;
-      const dist = 55 + Math.random() * 90;
+      const angle = (Math.PI * 2 * i) / 24;
+      const dist = 55 + Math.random() * 75;
       const dx = Math.cos(angle) * dist;
       const dy = Math.sin(angle) * dist;
 
-      sparkle.animate(
+      sp.animate(
         [
-          { transform: "translate(-50%, -50%) scale(0.4)", opacity: 1 },
+          { transform: "translate(-50%, -50%) scale(0.5)", opacity: 1 },
           {
-            transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.25)`,
+            transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(1.2)`,
             opacity: 0
           }
         ],
-        { duration: 950, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "forwards" }
+        { duration: 850, easing: "ease-out", fill: "forwards" }
       );
 
-      container.appendChild(sparkle);
-      setTimeout(() => sparkle.remove(), 1000);
+      container.appendChild(sp);
+      setTimeout(() => sp.remove(), 900);
     }
   }
 
-  // 1. 3D Envelope Opening Logic + Shaadi Melody
-  const envelopeOverlay = document.getElementById("envelopeOverlay");
-  const openEnvelopeBtn = document.getElementById("openEnvelopeBtn");
+  // 00:05: Scratch to Reveal Heart Canvas
+  const canvas = document.getElementById("heartScratchCanvas");
+  const ctx = canvas.getContext("2d");
+  const heartStage = document.querySelector(".heart-stage");
+  const saveDatePill = document.getElementById("saveDatePill");
+  let scratching = false;
+  let isRevealed = false;
 
-  openEnvelopeBtn.addEventListener("click", () => {
-    playShaadiMelody("open");
-    envelopeOverlay.classList.add("opening");
-    setTimeout(() => {
-      envelopeOverlay.classList.add("opened");
-    }, 850);
-  });
+  function traceHeart(c, w, h) {
+    c.beginPath();
+    const topY = h * 0.28;
+    c.moveTo(w / 2, topY);
+    c.bezierCurveTo(w / 2, 0, 0, 0, 0, topY);
+    c.bezierCurveTo(0, (h + topY) / 2, w / 2, (h + topY) / 1.12, w / 2, h);
+    c.bezierCurveTo(w / 2, (h + topY) / 1.12, w, (h + topY) / 2, w, topY);
+    c.bezierCurveTo(w, 0, w / 2, 0, w / 2, topY);
+    c.closePath();
+  }
 
-  // 2. Theme Switcher (Blush, Emerald, Ivory)
-  const themeButtons = document.querySelectorAll(".theme-btn");
-  themeButtons.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const selectedTheme = btn.getAttribute("data-theme");
-      document.body.className = selectedTheme;
+  function paintHeartCover() {
+    ctx.save();
+    traceHeart(ctx, canvas.width, canvas.height);
+    ctx.clip();
 
-      themeButtons.forEach((b) => b.classList.remove("active"));
-      btn.classList.add("active");
-      playShaadiMelody("theme");
-    });
-  });
+    const grad = ctx.createLinearGradient(30, 15, 270, 255);
+    grad.addColorStop(0, "#7f926d");
+    grad.addColorStop(1, "#4c5c3e");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  // 3. Tap to Reveal Date Interaction + Festive Melody + Sparkle Burst
-  const dateRevealCard = document.getElementById("dateRevealCard");
-  dateRevealCard.addEventListener("click", () => {
-    dateRevealCard.classList.add("revealed");
-    playShaadiMelody("reveal");
-    spawnGoldenSparkles(dateRevealCard);
-  });
+    // Subtle gold inner border inside heart
+    ctx.strokeStyle = "#e9d5a7";
+    ctx.lineWidth = 2;
+    ctx.stroke();
 
-  // 4. Live Countdown Timer to 29 Dec 2026 (7:30 PM)
-  const weddingDate = new Date("December 29, 2026 19:30:00").getTime();
+    ctx.fillStyle = "#fffdf8";
+    ctx.font = "600 12px 'Montserrat', sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("SCRATCH TO REVEAL", canvas.width / 2, canvas.height / 2 + 4);
+    ctx.restore();
+  }
 
-  function updateCountdown() {
-    const now = new Date().getTime();
-    const distance = weddingDate - now;
+  paintHeartCover();
 
-    if (distance <= 0) {
-      document.getElementById("countdownTimer").innerHTML =
-        "<p style='font-size:1.2rem; color:var(--accent-gold);'>Mubarak! The Wedding Celebrations Have Begun ✨</p>";
-      return;
+  function finishReveal() {
+    if (isRevealed) return;
+    isRevealed = true;
+    canvas.classList.add("revealed");
+    if (heartStage) burstSparkles(heartStage);
+  }
+
+  function getPoint(e) {
+    const rect = canvas.getBoundingClientRect();
+    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+    return {
+      x: ((clientX - rect.left) / rect.width) * canvas.width,
+      y: ((clientY - rect.top) / rect.height) * canvas.height
+    };
+  }
+
+  function eraseAt(x, y) {
+    if (isRevealed) return;
+    ctx.save();
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.beginPath();
+    ctx.arc(x, y, 24, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    const pixels = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let cleared = 0;
+    let total = 0;
+    for (let i = 3; i < pixels.length; i += 16) {
+      total++;
+      if (pixels[i] < 128) cleared++;
     }
-
-    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-    document.getElementById("days").textContent = String(days).padStart(2, "0");
-    document.getElementById("hours").textContent = String(hours).padStart(2, "0");
-    document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
-    document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    if (cleared / total > 0.32) {
+      finishReveal();
+    }
   }
 
-  updateCountdown();
-  setInterval(updateCountdown, 1000);
+  canvas.addEventListener("pointerdown", (e) => {
+    scratching = true;
+    const pt = getPoint(e);
+    eraseAt(pt.x, pt.y);
+  });
 
-  // 5. Scroll Reveal Animation
-  const revealElements = document.querySelectorAll(".reveal-on-scroll");
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
+  canvas.addEventListener("pointermove", (e) => {
+    if (!scratching) return;
+    const pt = getPoint(e);
+    eraseAt(pt.x, pt.y);
+  });
 
-  revealElements.forEach((el) => observer.observe(el));
+  window.addEventListener("pointerup", () => {
+    scratching = false;
+  });
 
-  // 6. Floating Rose/Gold Petals Generator
-  const particlesContainer = document.getElementById("particles");
-  for (let i = 0; i < 18; i++) {
-    const petal = document.createElement("div");
-    petal.classList.add("petal");
-    petal.style.left = Math.random() * 100 + "vw";
-    petal.style.animationDuration = 7 + Math.random() * 8 + "s";
-    petal.style.animationDelay = Math.random() * 5 + "s";
-    petal.style.width = 8 + Math.random() * 8 + "px";
-    petal.style.height = 8 + Math.random() * 8 + "px";
-    particlesContainer.appendChild(petal);
-  }
+  saveDatePill.addEventListener("click", finishReveal);
 });
