@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Download og-card.png</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cinzel+Decorative:wght@700&family=Great+Vibes&family=Montserrat:wght@500&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #181818;
+      color: #fff;
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      gap: 16px;
+      margin: 0;
+    }
+    canvas {
+      max-width: 90vw;
+      height: auto;
+      border: 2px solid #d6a874;
+      border-radius: 12px;
+    }
+    button {
+      background: #c59356;
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ogCanvas" width="1200" height="630"></canvas>
+  <button id="downloadBtn">Download og-card.png</button>
+
+  <script>
+    window.onload = async () => {
+      await document.fonts.ready;
+      const canvas = document.getElementById("ogCanvas");
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createRadialGradient(600, 315, 60, 600, 315, 650);
+      grad.addColorStop(0, "#fff8f6");
+      grad.addColorStop(1, "#f2d6ce");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1200, 630);
+
+      ctx.strokeStyle = "#b8864b";
+      ctx.lineWidth = 6;
+      ctx.strokeRect(28, 28, 1144, 574);
+      ctx.lineWidth = 2;
+      ctx.strokeRect(42, 42, 1116, 546);
+
+      ctx.beginPath();
+      ctx.arc(600, 205, 90, 0, Math.PI * 2);
+      ctx.fillStyle = "#fdf4f2";
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#b8864b";
+      ctx.stroke();
+
+      ctx.fillStyle = "#b8864b";
+      ctx.font = "700 52px 'Cinzel Decorative', serif";
+      ctx.textAlign = "center";
+      ctx.fillText("A & S", 600, 223);
+
+      ctx.fillStyle = "#8f612c";
+      ctx.font = "700 32px 'Amiri', serif";
+      ctx.fillText("بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيم", 600, 92);
+
+      ctx.fillStyle = "#4a2c2a";
+      ctx.font = "400 76px 'Great Vibes', cursive";
+      ctx.fillText("Arish Khan  &  Saman Khan", 600, 395);
+
+      ctx.fillStyle = "#b8864b";
+      ctx.font = "700 28px 'Cinzel Decorative', serif";
+      ctx.fillText("29 DECEMBER 2026", 600, 468);
+
+      ctx.fillStyle = "#6e4743";
+      ctx.font = "500 21px 'Montserrat', sans-serif";
+      ctx.fillText("NIKAH & CELEBRATIONS  •  MUKUNDRA RESORT, JHALAWAR", 600, 520);
+    };
+
+    document.getElementById("downloadBtn").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = "og-card.png";
+      link.href = document.getElementById("ogCanvas").toDataURL("image/png");
+      link.click();
+    });
+  </script>
+</body>
+</html>
