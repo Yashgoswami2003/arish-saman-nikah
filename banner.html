@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Auto Generate Share Banner PNG</title>
+  <style>
+    body {
+      background: #061611;
+      color: #f5dc8e;
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 20px;
+      gap: 18px;
+    }
+    canvas {
+      max-width: 100%;
+      height: auto;
+      border-radius: 14px;
+      box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+    }
+    button {
+      background: linear-gradient(135deg, #fff3c4, #d4af37);
+      color: #1f1302;
+      border: none;
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+    }
+    button:active { transform: scale(0.97); }
+  </style>
+</head>
+<body>
+  <canvas id="bannerCanvas" width="1200" height="630"></canvas>
+  <button onclick="downloadBanner()">⬇️ Download share-banner.png (Exact 1200x630)</button>
+
+  <script>
+    const canvas = document.getElementById('bannerCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // 1. Royal Emerald Radial Background
+    const bg = ctx.createRadialGradient(600, 315, 60, 600, 315, 720);
+    bg.addColorStop(0, '#17493a');
+    bg.addColorStop(0.65, '#0d2b22');
+    bg.addColorStop(1, '#061611');
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, 1200, 630);
+
+    // Gold Gradient
+    const gold = ctx.createLinearGradient(0, 0, 1200, 630);
+    gold.addColorStop(0, '#fff3c4');
+    gold.addColorStop(0.5, '#d4af37');
+    gold.addColorStop(1, '#9e741c');
+
+    // 2. Outer Mughal Gold Frame
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(28, 28, 1144, 574, 24);
+    ctx.stroke();
+
+    // Inner Dashed Gold Border
+    ctx.save();
+    ctx.strokeStyle = 'rgba(245, 220, 142, 0.48)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([7, 7]);
+    ctx.beginPath();
+    ctx.roundRect(42, 42, 1116, 546, 18);
+    ctx.stroke();
+    ctx.restore();
+
+    // 3. Center Royal Crescent & Star Seal
+    ctx.fillStyle = 'rgba(212, 175, 55, 0.14)';
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    ctx.arc(600, 165, 68, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Crescent Moon
+    ctx.fillStyle = gold;
+    ctx.beginPath();
+    ctx.arc(604, 165, 38, 0.45 * Math.PI, 1.55 * Math.PI, false);
+    ctx.arc(618, 165, 31, 1.48 * Math.PI, 0.52 * Math.PI, true);
+    ctx.closePath();
+    ctx.fill();
+
+    // Star
+    function drawStar(cx, cy, spikes, outerR, innerR) {
+      let rot = (Math.PI / 2) * 3;
+      let step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = '#fff3c4';
+      ctx.fill();
+    }
+    drawStar(630, 150, 5, 14, 6);
+
+    // 4. Typography
+    ctx.textAlign = 'center';
+
+    ctx.fillStyle = '#f5dc8e';
+    ctx.font = '600 22px Georgia, serif';
+    ctx.letterSpacing = '7px';
+    ctx.fillText('SHAHI NIKAAH INVITATION', 600, 285);
+
+    ctx.fillStyle = gold;
+    ctx.font = 'italic bold 74px Georgia, serif';
+    ctx.letterSpacing = '1px';
+    ctx.fillText('Arish Khan & Saman Khan', 600, 378);
+
+    // 5. Divider Line & Diamond
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(350, 416);
+    ctx.lineTo(850, 416);
+    ctx.stroke();
+
+    ctx.fillStyle = '#f5dc8e';
+    ctx.beginPath();
+    ctx.moveTo(600, 408);
+    ctx.lineTo(608, 416);
+    ctx.lineTo(600, 424);
+    ctx.lineTo(592, 416);
+    ctx.closePath();
+    ctx.fill();
+
+    // 6. Date & Venue
+    ctx.fillStyle = '#fcf8f1';
+    ctx.font = '28px Georgia, serif';
+    ctx.letterSpacing = '5px';
+    ctx.fillText('29 DECEMBER 2026', 600, 474);
+
+    ctx.fillStyle = '#f5dc8e';
+    ctx.font = '20px Arial, sans-serif';
+    ctx.letterSpacing = '4px';
+    ctx.fillText('MUKUNDRA RESORT • JHALAWAR, RAJASTHAN', 600, 520);
+
+    // Auto Download Function
+    function downloadBanner() {
+      const link = document.createElement('a');
+      link.download = 'share-banner.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    }
+  </script>
+</body>
+</html>
