@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Auto Generate Share Banner PNG</title>
+  <title>Download Shahi Nikaah Banner JPG</title>
   <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background: #061611;
       color: #f5dc8e;
@@ -13,39 +14,44 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      margin: 0;
-      padding: 20px;
-      gap: 18px;
+      padding: 24px;
+      gap: 22px;
     }
     canvas {
       max-width: 100%;
       height: auto;
       border-radius: 14px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.8);
+      box-shadow: 0 14px 45px rgba(0, 0, 0, 0.85);
     }
-    button {
-      background: linear-gradient(135deg, #fff3c4, #d4af37);
+    .dl-btn {
+      background: linear-gradient(135deg, #fff3c4 0%, #d4af37 100%);
       color: #1f1302;
-      border: none;
-      padding: 14px 32px;
-      font-size: 16px;
+      border: 2px solid #fff7d6;
+      padding: 16px 36px;
+      font-size: 17px;
       font-weight: bold;
       border-radius: 999px;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.45);
+      transition: transform 0.2s ease;
     }
-    button:active { transform: scale(0.97); }
+    .dl-btn:hover { transform: translateY(-2px); }
+    .dl-btn:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
+
   <canvas id="bannerCanvas" width="1200" height="630"></canvas>
-  <button onclick="downloadBanner()">⬇️ Download share-banner.png (Exact 1200x630)</button>
+
+  <button class="dl-btn" onclick="downloadBanner()">
+    ⬇️ Download share-banner.jpg (Poora Banner Image)
+  </button>
 
   <script>
     const canvas = document.getElementById('bannerCanvas');
     const ctx = canvas.getContext('2d');
 
-    // 1. Royal Emerald Radial Background
+    // 1. Royal Emerald Background
     const bg = ctx.createRadialGradient(600, 315, 60, 600, 315, 720);
     bg.addColorStop(0, '#17493a');
     bg.addColorStop(0.65, '#0d2b22');
@@ -152,11 +158,11 @@
     ctx.letterSpacing = '4px';
     ctx.fillText('MUKUNDRA RESORT • JHALAWAR, RAJASTHAN', 600, 520);
 
-    // Auto Download Function
+    // Download Exact 1200x630 JPG Image
     function downloadBanner() {
       const link = document.createElement('a');
-      link.download = 'share-banner.png';
-      link.href = canvas.toDataURL('image/png');
+      link.download = 'share-banner.jpg';
+      link.href = canvas.toDataURL('image/jpeg', 0.85);
       link.click();
     }
   </script>
